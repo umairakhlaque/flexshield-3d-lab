@@ -1,29 +1,18 @@
-# FLEXSHIELD 3D Concept Lab
+# FLEXSHIELD 3D Concept Lab — GitHub Pages bundle
 
-Isolated preview repository for two Kimi-generated interactive 3D Intelligent Enterprise Engine concepts. **This project is entirely separate from the production `flexshield-si` website.**
+Independent preview package. **No files from `flexshield-si` are modified.**
 
-## Ready-to-upload build
+## Publish using an empty public repository
 
-The prepared static site archive is available in the ChatGPT conversation as `FLEXSHIELD_3D_Lab_GitHub_Pages_Ready.zip`. **Extract it and upload its contents into this repository root** (not the ZIP file by itself). In particular, the following are necessary:
+1. Create a **new public repository** named `flexshield-3d-lab` under the `umairakhlaque` GitHub account. Do not initialize it with a README.
+2. Upload the **contents of this folder** to the repository root, including `.nojekyll`, `index.html`, `option-a/`, `option-b/`.
+3. Under GitHub **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then save.
+4. Open `https://umairakhlaque.github.io/flexshield-3d-lab/` after GitHub Pages reports the deployment as successful.
 
-- `index.html` — side-by-side comparison page
-- `option-a/` — React/Next.js exported preview, including its `_next`, images and GLB files
-- `option-b/` — standalone Three.js preview, including its GLB files
-- `.nojekyll` — preserve Next.js asset paths
-- `robots.txt` — request that search engines not index this experimental demo
+The repository name is embedded in Option A asset paths. To choose a different repository name, replace `/flexshield-3d-lab/` in all text files under option-a with your chosen path before publishing.
 
-This repo includes a GitHub Actions workflow to publish the repository root to Pages after the files are uploaded.
+This bundle is intended as a preview, not production code. Option B downloads Three.js through jsDelivr; it needs internet. Search-engine indexing is discouraged via robots.txt and noindex. A *public* GitHub Pages site is nevertheless publicly accessible, so do not upload secrets or confidential information.
 
-## Pages setup
+## Test locally
 
-1. For **GitHub Free**, make the repository **Public** in Settings → General → Change repository visibility. Public previews are viewable by anyone; `robots.txt` is not access control.
-2. In **Settings → Pages → Build and deployment**, choose **GitHub Actions** as source.
-3. Upload the extracted preview files (via Add file → Upload files, or Git locally), commit to `main`.
-4. Open **Actions → Publish 3D Concept Lab to GitHub Pages** and ensure the job completes.
-5. The expected address is https://umairakhlaque.github.io/flexshield-3d-lab/ .
-
-**Do not change any settings or files in the live FLEXSHIELD repository.**
-
-## Verification
-
-Check both full-screen previews on desktop and mobile. Check developer console for missing GLB files, failed Three.js CDN requests, broken asset prefixes, and WebGL incompatibilities. The assets are experimental and publishing workflow success alone does not guarantee both demos render correctly.
+Run `python3 -m http.server 8000` from a parent directory containing a folder named `flexshield-3d-lab`; this mimics the deployment base path. For Option B alone you can serve the option-b directory directly.

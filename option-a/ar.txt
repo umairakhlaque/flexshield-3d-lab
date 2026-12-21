@@ -1,0 +1,26 @@
+1:"$Sreact.fragment"
+2:"/flexshield-3d-lab/option-a/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+9:I[97367,["$2"],"OutletBoundary"]
+a:"$Sreact.suspense"
+c:"ViewportBoundary"
+d:I[97367,["$2"],"$c"]
+f:"MetadataBoundary"
+10:I[97367,["$2"],"$f"]
+12:I[68027,["$2"],"default",1]
+:HL["/flexshield-3d-lab/option-a/_next/static/chunks/0iymka43lm8e9.css","style"]
+:HL["/flexshield-3d-lab/option-a/_next/static/media/2537dffe910bb2e4-s.p.28efgb-r-zxeb.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/flexshield-3d-lab/option-a/_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+6:X
+7:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$L8",[["$","script","script-0",{"src":"/flexshield-3d-lab/option-a/_next/static/chunks/2s8ue_9ny5z3r.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/flexshield-3d-lab/option-a/_next/static/chunks/2t-3bp_7n5t0o.js","async":true,"nonce":"$undefined"}]],["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]]}],"p":false,"v":null}}]]
+5:[["children",{"s":{"n":"locale","t":"d","k":"ar","s":[]},"h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$6"},"c":"$Q7"}]]
+0:{"P":null,"c":["","ar"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/flexshield-3d-lab/option-a/_next/static/chunks/0iymka43lm8e9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/flexshield-3d-lab/option-a/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","dir":"ltr","className":"hJlnFq_variable RV8k0W_variable","suppressHydrationWarning":true,"children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"style":{"padding":"4rem","background":"#031321","color":"#f5f9fb","minHeight":"100vh"},"children":[["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":["$","a",null,{"style":{"color":"#51e2d9"},"href":"/","children":"Return to the engine demonstration"}]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Ld",null,{"children":"$Le"}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":"$L11"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$12",[["$","link","0",{"rel":"stylesheet","href":"/flexshield-3d-lab/option-a/_next/static/chunks/0iymka43lm8e9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"v8Yx8qzQ15ldlFbZDbMSH"}
+13:"/flexshield-3d-lab/option-a/_next/static/chunks/2s8ue_9ny5z3r.js"
+14:"/flexshield-3d-lab/option-a/_next/static/chunks/2t-3bp_7n5t0o.js"
+15:I[3577,["$2","$13","$14"],"default"]
+6:C
+8:["$","$L15",null,{"initialLocale":"ar"}]
+e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#031321"}]]
+b:null
+11:[["$","title","0",{"children":"FLEXSHIELD — Intelligent Enterprise Engine"}],["$","meta","1",{"name":"description","content":"Standalone demonstration of the FLEXSHIELD interactive Intelligent Enterprise Engine: 572 illustrative components, eight connected enterprise systems."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow, noarchive"}]]

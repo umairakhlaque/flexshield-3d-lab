@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLEXSHIELD Intelligent Enterprise Engine</title>
+<meta name="claude:search" content="Interactive 3D homepage hero demo for an enterprise technology consultancy: a machined engine of 572 illustrative components across eight capability modules. Visitors scrub between assembled, exploded and overhead flat-lay states, select modules, and inspect components in a search-and-filter explorer. Deep navy and teal studio scene with an ivory light theme and English or Arabic interface.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{--navy:#061E33;--deep:#031321;--blue:#0E607E;--teal:#0999A9;--aqua:#51E2D9;--tdark:#102D44;--muted:#617688;--lbg:#F5F9FB;--line:#DDE9EF;
+--bg:var(--lbg);--ink:var(--tdark);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+[dir=rtl],[lang=ar]{font-family:"IBM Plex Sans Arabic",Manrope,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* ---------- hero / slider shell ---------- */
+#hero{--hb:var(--deep);--hi:#EAF4F7;--hm:#9DB3C2;--hp:rgba(6,30,51,.78);--hl:rgba(81,226,217,.18);position:relative;background:radial-gradient(120% 90% at 68% 45%,#0A3350 0%,var(--navy) 42%,var(--deep) 100%);color:var(--hi);overflow:hidden;isolation:isolate}
+#hero[data-t=studio]{--hb:#EFEDE8;--hi:var(--tdark);--hm:#5B6B78;--hp:rgba(255,255,255,.86);--hl:rgba(14,96,126,.18);background:radial-gradient(110% 90% at 68% 42%,#FFFFFF 0%,#F1EFEA 55%,#E2DED6 100%)}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.slide.on{opacity:1;visibility:visible;position:relative}
+#s1{height:clamp(640px,100svh,940px)}
+#stage{position:absolute;inset:0;touch-action:pan-y}
+#gl{display:block;width:100%;height:100%;cursor:grab}
+#gl.pick{cursor:pointer}
+#fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+#fb.gone{display:none}
+#load{position:absolute;inset:auto 0 50% 0;margin:auto;display:grid;justify-items:center;gap:10px;translate:0 50%;color:var(--hm);font-size:14px;pointer-events:none;transition:opacity .5s}
+#load .t{width:min(260px,60vw);height:2px;background:var(--hl);overflow:hidden;border-radius:2px}
+#load .t i{display:block;height:100%;width:0;background:var(--aqua);transition:width .2s}
+#load.done{opacity:0}
+</style>
+<section id="hero" data-t="dark" aria-roledescription="carousel" aria-label="Homepage highlights">
+ <div class="slide on" id="s1" aria-roledescription="slide" aria-label="1 of 7">
+  <div id="stage">
+   <img id="fb" src="fallback.jpg" alt="The FLEXSHIELD Intelligent Enterprise Engine: a cylindrical machined frame surrounding an illuminated processing core, with rings, shields and data conduits representing eight enterprise capabilities.">
+   <canvas id="gl" role="img" aria-label="Interactive 3D model of the FLEXSHIELD Intelligent Enterprise Engine, 572 illustrative components in eight capability modules around a central AI core."></canvas>
+   <div id="load" role="status"><span id="loadTxt">Loading engine…</span><div class="t"><i id="loadBar"></i></div></div>
+   <div id="labels" aria-hidden="true"></div>
+   <div id="tip" aria-hidden="true"></div>
+  </div>
+
+<style>
+#copy{position:absolute;inset-block:0;inset-inline-start:0;width:min(44%,600px);padding:clamp(28px,5vw,64px) clamp(20px,4vw,56px) 48px;display:flex;flex-direction:column;justify-content:center;gap:18px;pointer-events:none;transition:opacity .5s,translate .5s}
+#copy>*{pointer-events:auto}
+#copy.away{opacity:0;translate:-24px 0;visibility:hidden}
+[dir=rtl] #copy.away{translate:24px 0}
+.logo{align-self:flex-start;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px rgba(3,19,33,.25)}
+.logo img{display:block;height:44px;width:auto}
+.eyebrow{margin:6px 0 0;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--aqua)}
+#hero[data-t=studio] .eyebrow{color:var(--blue)}
+[dir=rtl] .eyebrow{letter-spacing:0;font-size:15px}
+h1{margin:0;font-size:clamp(32px,3.6vw,52px);line-height:1.06;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+[dir=rtl] h1{letter-spacing:0;line-height:1.3}
+.lede{margin:0;color:var(--hm);font-size:17px;max-width:52ch}
+.claim{margin:0;font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--hi);opacity:.85}
+[dir=rtl] .claim{letter-spacing:0;font-size:15px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent}
+.btn.p{background:var(--teal);color:#fff}
+.btn.p:hover{background:var(--blue)}
+.btn.s{background:transparent;border-color:color-mix(in srgb,var(--hi) 35%,transparent);color:var(--hi)}
+.btn.s:hover{border-color:var(--aqua)}
+</style>
+  <div id="copy">
+   <a class="logo" href="https://flexshield.si/" aria-label="FLEXSHIELD.si home"><img src="logo.png" alt="FLEXSHIELD.si – Engineering Intelligent Enterprises" width="560" height="255"></a>
+   <p class="eyebrow" data-i="eyebrow">ENGINEERING INTELLIGENT ENTERPRISES</p>
+   <h1 data-i="h1">Where Enterprise Complexity Becomes Engineered Intelligence.</h1>
+   <p class="lede" data-i="lede">FLEXSHIELD brings together enterprise architecture, ServiceNow, cybersecurity, identity security, AI and intelligent automation to build connected, resilient and future-ready enterprises.</p>
+   <p class="claim" data-i="claim">ARCHITECT. INTEGRATE. AUTOMATE. TRANSFORM.</p>
+   <div class="ctas"><a class="btn p" id="cta1" href="https://flexshield.si/en/consulting" data-i="cta1">Explore Our Capabilities</a><a class="btn s" id="cta2" href="https://flexshield.si/en/contact" data-i="cta2">Speak to Our Experts</a></div>
+  </div>
+
+<style>
+#top{position:absolute;inset-block-start:16px;inset-inline-end:16px;display:flex;gap:8px;z-index:3}
+.pill{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--hl);background:var(--hp);backdrop-filter:blur(10px);font-size:14px;font-weight:600;color:var(--hi)}
+.pill[aria-pressed=true]{border-color:var(--aqua);background:color-mix(in srgb,var(--teal) 30%,var(--hp))}
+#hero[data-t=studio] .pill[aria-pressed=true]{background:#d9eef1}
+</style>
+  <div id="top">
+   <button class="pill" id="bInspect" aria-pressed="false" data-i="inspect">Inspect components</button>
+   <button class="pill" id="bTheme" data-i="themeStudio">Studio theme</button>
+   <button class="pill" id="bLang" lang="ar">العربية</button>
+  </div>
+
+<style>
+#bar{position:absolute;inset-inline:max(44%,16px) 16px;bottom:16px;display:grid;gap:10px;z-index:3}
+#bar .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--hp);border:1px solid var(--hl);backdrop-filter:blur(12px);border-radius:16px;padding:8px 10px}
+.ic{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--hi)}
+.ic:hover{background:var(--hl)}
+.ic svg{width:18px;height:18px;fill:currentColor}
+.ic[aria-pressed=true]{background:var(--hl);color:var(--aqua)}
+#hero[data-t=studio] .ic[aria-pressed=true]{color:var(--blue)}
+.scrub{flex:1 1 220px;display:grid;gap:2px;padding-inline:8px}
+.scrub input{width:100%;accent-color:var(--aqua);height:24px;margin:0}
+.marks{display:flex;justify-content:space-between;font-size:12px;color:var(--hm)}
+.marks button{border:0;background:none;padding:2px 0;color:inherit;font-size:13px;font-weight:600}
+.marks button.cur{color:var(--hi)}
+.tx{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--hl);background:transparent;font-size:14px;font-weight:600;color:var(--hi)}
+#mods{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+#mods::-webkit-scrollbar{display:none}
+#mods button{flex:none;min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--hl);background:transparent;font-size:13.5px;font-weight:600;color:var(--hi);display:flex;align-items:center;gap:7px}
+#mods button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+#mods button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent)}
+.modlab{font-size:12px;color:var(--hm);padding-inline:6px;flex:none}
+</style>
+  <div id="bar">
+   <div class="row" id="mrow"><span class="modlab" data-i="caps">Capabilities</span><div id="mods" role="group" aria-label="Capability modules"></div></div>
+   <div class="row">
+    <button class="ic" id="bPlay" aria-label="Play"><svg viewBox="0 0 24 24"><path id="pPlay" d="M8 5v14l11-7z"/></svg></button>
+    <button class="ic" id="bRev" aria-pressed="false" aria-label="Reverse"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
+    <button class="ic" id="bReset" aria-label="Reset"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+    <button class="ic" id="bReplay" aria-label="Replay introduction"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 0-7.4 5H2l3.5 4L9 9H6.8A6 6 0 1 1 6 13H4a8 8 0 1 0 8-9zm-1 4v5l4 2.5.8-1.3-3.3-2V8z"/></svg></button>
+    <div class="scrub"><label class="sr" for="prog" data-i="progress">Assembly progress</label><input id="prog" type="range" min="0" max="1000" value="0">
+     <div class="marks"><button data-go="0" data-i="assembled">Assembled</button><button data-go=".5" data-i="exploded">Exploded</button><button data-go="1" data-i="flat">Flat lay</button></div></div>
+    <button class="tx" id="bSkip" data-i="skip">Skip intro</button>
+   </div>
+  </div>
+
+<style>
+.card{position:absolute;inset-block-start:72px;inset-inline-end:16px;width:min(380px,calc(100% - 32px));max-height:calc(100% - 250px);overflow:auto;background:var(--hp);border:1px solid var(--hl);backdrop-filter:blur(14px);border-radius:18px;padding:20px;z-index:4;display:grid;gap:12px;box-shadow:0 20px 60px rgba(3,19,33,.35)}
+.card[hidden]{display:none}
+.card h2{margin:0;font-size:22px;line-height:1.2}
+.card p{margin:0;color:var(--hm);font-size:15px}
+.k{font-size:12px;color:var(--hm);margin:0}
+.svc{font-weight:600;color:var(--hi)}
+.cnt{font-size:34px;font-weight:700;line-height:1;color:var(--c)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.x{position:absolute;inset-block-start:10px;inset-inline-end:10px}
+</style>
+  <aside class="card" id="panel" hidden aria-live="polite">
+   <button class="ic x" id="pClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg></button>
+   <p class="k" id="pNum"></p>
+   <h2 id="pTitle"></h2>
+   <p id="pDesc"></p>
+   <div><p class="k" data-i="svc">FLEXSHIELD service</p><p class="svc" id="pSvc"></p></div>
+   <div><span class="cnt" id="pCnt"></span> <span class="k" data-i="illComps">illustrative components</span></div>
+   <div class="acts"><a class="btn p" id="pGo" href="#">Explore</a><button class="btn s" id="pBack" data-i="back">Back to overview</button></div>
+  </aside>
+
+<style>
+#insp{inset-block-start:72px;width:min(400px,calc(100% - 32px));max-height:calc(100% - 200px);grid-template-rows:auto auto auto minmax(0,1fr);gap:10px}
+#insp input,#insp select{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--hl);background:transparent;padding:0 12px}
+#insp select option{color:#102D44}
+#list{overflow:auto;display:grid;align-content:start;gap:2px;min-height:150px;max-height:220px;border-block:1px solid var(--hl);padding-block:4px}
+#list button{display:flex;justify-content:space-between;gap:10px;text-align:start;border:0;background:transparent;padding:7px 8px;border-radius:8px;font-size:13.5px}
+#list button:hover,#list button.cur{background:var(--hl)}
+#list b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--hm);flex:none}
+#det{display:grid;gap:8px;font-size:14px}
+#det dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+#det dt{color:var(--hm)}
+#det dd{margin:0;overflow-wrap:anywhere}
+.disc{font-size:12px;color:var(--hm)}
+</style>
+  <aside class="card" id="insp" hidden aria-label="Component inspector">
+   <button class="ic x" id="iClose" aria-label="Close inspector"><svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg></button>
+   <h2 data-i="inspTitle">Component inspector</h2>
+   <div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px"><label class="sr" for="q" data-i="search">Search</label><input id="q" type="search" placeholder="Search ID or name" data-ph="searchPh"><label class="sr" for="mf" data-i="filter">Module</label><select id="mf"></select></div>
+   <p class="k" id="nres" aria-live="polite"></p>
+   <div style="display:grid;gap:10px;min-height:0;overflow:auto">
+    <div id="list"></div>
+    <div id="det"><p class="disc" data-i="pickHint">Select a component in the list or click one in the scene. Drag to rotate, scroll or pinch to zoom.</p></div>
+    <div class="acts"><button class="tx" id="bIso" aria-pressed="false" data-i="isolate">Isolate</button><button class="tx" id="bCam" data-i="resetCam">Reset camera</button><button class="tx" id="bFull" data-i="full">Return to full assembly</button></div>
+    <p class="disc" data-i="disc">Illustrative visual architecture. Not manufacturing CAD and not a verified parts inventory.</p>
+   </div>
+  </aside>
+ </div>
+
+<style>
+.ph{height:clamp(640px,100svh,940px);display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center}
+.ph h2{margin:0;font-size:clamp(30px,4vw,48px)}
+.ph p{margin:0;color:var(--hm)}
+#nav{position:absolute;inset-block-start:16px;inset-inline-start:16px;display:flex;align-items:center;gap:4px;z-index:5;background:var(--hp);border:1px solid var(--hl);border-radius:999px;padding:2px 6px;backdrop-filter:blur(10px)}
+#dots{display:flex;gap:2px}
+#dots button{width:24px;height:40px;border:0;background:none;display:grid;place-items:center;padding:0}
+#dots button i{width:7px;height:7px;border-radius:50%;background:var(--hm);opacity:.6}
+#dots button[aria-current=true] i{background:var(--aqua);opacity:1;width:18px;border-radius:4px}
+#nav .ic{width:36px;height:36px}
+</style>
+ <div class="slide" id="s2" aria-roledescription="slide"><div class="ph"><h2>ServiceNow</h2><p>Existing slide 2 – stays unchanged when Slide 1 is integrated.</p></div></div>
+ <div class="slide" id="s3" aria-roledescription="slide"><div class="ph"><h2>Enterprise Advisory</h2><p>Existing slide 3 – unchanged.</p></div></div>
+ <div class="slide" id="s4" aria-roledescription="slide"><div class="ph"><h2>Customer Success</h2><p>Existing slide 4 – unchanged.</p></div></div>
+ <div class="slide" id="s5" aria-roledescription="slide"><div class="ph"><h2>CISO 360</h2><p>Existing slide 5 – unchanged.</p></div></div>
+ <div class="slide" id="s6" aria-roledescription="slide"><div class="ph"><h2>ISO Standards</h2><p>Existing slide 6 – unchanged.</p></div></div>
+ <div class="slide" id="s7" aria-roledescription="slide"><div class="ph"><h2>News</h2><p>Existing slide 7 – unchanged.</p></div></div>
+ <div id="nav">
+  <button class="ic" id="sPrev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button>
+  <div id="dots"></div>
+  <button class="ic" id="sNext" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button>
+  <button class="ic" id="sAuto" aria-label="Pause slideshow" aria-pressed="false"><svg viewBox="0 0 24 24"><path id="pAuto" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+ </div>
+</section>
+
+<style>
+@media (max-width:860px){
+ .slide.on#s1{height:auto}
+ #s1{display:flex;flex-direction:column}
+ #copy{position:relative;width:auto;padding:122px 20px 8px;order:0}
+ #copy.away{opacity:1;translate:none;visibility:visible}
+ .logo img{height:36px}
+ h1{font-size:clamp(30px,8vw,40px)}
+ .lede{font-size:16px}
+ #stage{position:relative;height:62svh;min-height:420px;order:1}
+ #bar{position:relative;inset:auto;order:2;margin:0 12px 16px}
+ #top{inset-block-start:16px}
+ #top .pill{padding:0 10px;font-size:13px}
+ #nav{inset-block-start:64px}
+ .card{position:fixed;inset-inline:8px;inset-block-start:auto;bottom:8px;width:auto;max-height:70svh}
+}
+@media (max-width:520px){#bInspect{display:none}}
+</style>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:56px 20px 72px;display:grid;gap:40px}
+main h2{margin:0 0 6px;font-size:clamp(24px,2.6vw,32px);line-height:1.1;color:var(--tdark)}
+main p{margin:0;max-width:70ch;color:#3c5568}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
+.bars{display:grid;gap:8px;margin-top:14px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:14px}
+.bar span:last-child{text-align:end;font-variant-numeric:tabular-nums;font-weight:700}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--c)}
+.perf{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
+.perf div{background:#fff;padding:14px}
+.perf b{display:block;font-size:22px;color:var(--tdark);font-variant-numeric:tabular-nums}
+.perf span{font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-top:14px;background:#fff}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+ul.lim{margin:10px 0 0;padding-inline-start:20px;color:#3c5568;display:grid;gap:6px;max-width:70ch}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center;font-size:13px;color:var(--muted)}
+</style>
+<main>
+ <section class="cols">
+  <div>
+   <h2>572 components, eight systems, one shared manifest</h2>
+   <p>Every part has an ID, a module, a description, a material and three positions (assembled, exploded, flat lay) in one components.json. Blender builds the GLB from it, and the page animates the same IDs.</p>
+   <div class="bars" id="mbars"></div>
+  </div>
+  <div>
+   <h2>Measured in this browser</h2>
+   <p>Live figures from this session, measured on your device. Nothing here is an estimate.</p>
+   <div class="perf" id="perf"></div>
+   <div class="seg" role="group" aria-label="Geometry source"><button id="srcGlb" aria-pressed="true">Blender GLB</button><button id="srcCode" aria-pressed="false">Code-generated</button></div>
+  </div>
+ </section>
+ <section>
+  <h2>Known limitations of this demo</h2>
+  <ul class="lim">
+   <li>The geometry is generated procedurally (Blender script and Three.js), not hand-modelled; it is clean CG rather than photographic product rendering.</li>
+   <li>The GLB is not mesh-compressed: the Blender wheel used here has no Draco or meshopt library. Run gltf-transform on the GLB before production.</li>
+   <li>Slides 2 to 7 are placeholders that only show how the slider coordinates with the 3D slide.</li>
+   <li>Links point to flexshield.si routes as listed in the brief and open outside this page.</li>
+  </ul>
+ </section>
+</main>
+<footer>Illustrative visual architecture – not an engineering bill of materials. Demo build for FLEXSHIELD.si.</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, lerp=(a,b,t)=>a+(b-a)*t;
+
+/* ---------------- content ---------------- */
+const MODS={
+ ea:{c:'#7FA7C9',path:'/consulting',en:['Enterprise Architecture','Align strategy, operating models, applications, technology and business outcomes through integrated enterprise architecture.','Consulting'],ar:['الهندسة المؤسسية','مواءمة الاستراتيجية ونماذج التشغيل والتطبيقات والتقنية ونتائج الأعمال من خلال هندسة مؤسسية متكاملة.','الاستشارات']},
+ sn:{c:'#2FB7C4',path:'/consulting/servicenow',en:['ServiceNow Transformation','Transform enterprise services through ServiceNow ITSM, ITOM, IRM/GRC, SPM and connected workflows.','ServiceNow consulting'],ar:['التحول عبر ServiceNow','تحويل الخدمات المؤسسية عبر حلول ServiceNow لإدارة خدمات تقنية المعلومات وعملياتها وإدارة المخاطر والمحافظ وسير العمل المترابط.','استشارات ServiceNow']},
+ cs:{c:'#4F8FB8',path:'/advisory',en:['Cybersecurity & Resilience','Strengthen enterprise security through architecture, operational controls, cyber governance and resilience engineering.','Enterprise advisory'],ar:['الأمن السيبراني والمرونة','تعزيز أمن المؤسسة عبر البنية الأمنية والضوابط التشغيلية وحوكمة الأمن السيبراني وهندسة المرونة.','الاستشارات المؤسسية']},
+ iam:{c:'#8FD3D0',path:'/consulting',en:['Identity Security','Protect digital identities through IAM, IGA, privileged access management, authentication and access governance.','Consulting'],ar:['أمن الهوية','حماية الهويات الرقمية عبر إدارة الهوية والوصول وحوكمة الهوية وإدارة الوصول المميز والمصادقة وحوكمة الوصول.','الاستشارات']},
+ ai:{c:'#51E2D9',path:'/consulting',en:['AI & Intelligent Automation','Connect artificial intelligence, intelligent workflows and automation through governed enterprise engineering.','Consulting'],ar:['الذكاء الاصطناعي والأتمتة الذكية','ربط الذكاء الاصطناعي وسير العمل الذكي والأتمتة من خلال هندسة مؤسسية خاضعة للحوكمة.','الاستشارات']},
+ grc:{c:'#C9B27A',path:'/advisory',en:['GRC & Assurance','Connect risk, compliance, governance, audit readiness and regulatory assurance within enterprise operating models.','Enterprise advisory'],ar:['الحوكمة والمخاطر والامتثال','ربط المخاطر والامتثال والحوكمة والجاهزية للتدقيق والضمان التنظيمي ضمن نماذج التشغيل المؤسسية.','الاستشارات المؤسسية']},
+ itom:{c:'#3FA3A0',path:'/consulting/servicenow/itom',en:['ITOM & AIOps','Improve operational visibility, service health, observability and intelligent incident response.','ServiceNow ITOM'],ar:['إدارة العمليات وAIOps','تحسين الرؤية التشغيلية وصحة الخدمات وقابلية الرصد والاستجابة الذكية للحوادث.','ServiceNow ITOM']},
+ di:{c:'#6CC6E8',path:'/consulting',en:['Data & Integration','Connect applications, platforms, workflows and data through resilient enterprise integration architecture.','Consulting'],ar:['البيانات والتكامل','ربط التطبيقات والمنصات وسير العمل والبيانات عبر بنية تكامل مؤسسية مرنة.','الاستشارات']},
+};
+const MORDER=['ea','sn','cs','iam','ai','grc','itom','di'];
+const KIND_AR={'Intelligence Processor Core':['نواة المعالجة الذكية','النواة المضيئة المركزية التي تنتظم حولها جميع الأنظمة الفرعية.'],'Optical Containment Shell':['الغلاف البصري الواقي','غلاف بصري مدخّن يحتوي نواة المعالجة ويحميها.'],'Computational Gyro Ring':['حلقة الجيروسكوب الحسابية','حلقة دقيقة متحدة المركز تثبّت الطبقات الحسابية.'],'Upper Processing Fin':['زعنفة المعالجة العلوية','زعنفة شعاعية في طبقة حسابية توزّع أحمال النماذج.'],'Lower Processing Fin':['زعنفة المعالجة السفلية','زعنفة شعاعية في طبقة حسابية توزّع أحمال النماذج.'],'Neural Relay Node':['عقدة الترحيل العصبي','عقدة تنقل نتائج الاستدلال إلى نسيج التكامل.'],'Inference Layer Disc':['قرص طبقة الاستدلال','طبقة حسابية متراصة؛ يمثل كل قرص مرحلة استدلال.'],'Automation Light Channel':['قناة ضوء الأتمتة','قناة ضوئية تنقل إشارات الأتمتة بين النواة والغلاف.'],'Upper Structural Ring Segment':['مقطع الحلقة الهيكلية العلوية','مقطع حامل للأحمال في إطار المخطط المؤسسي.'],'Lower Structural Ring Segment':['مقطع الحلقة الهيكلية السفلية','مقطع حامل للأحمال في إطار المخطط المؤسسي.'],'Architecture Column':['عمود البنية','عمود رأسي يربط الاستراتيجية في الأعلى بالعمليات في القاعدة.'],'Interlock Joint Block':['كتلة الوصل المتشابك','وصلة دقيقة تثبّت الأعمدة في حلقات الإطار.'],'Diagonal Alignment Brace':['دعامة المواءمة القطرية','عنصر تدعيم يحافظ على مواءمة مجالات البنية أثناء التغيير.'],'Lower Shield Panel':['لوح الحماية السفلي','لوح حماية متعدد الطبقات يشكّل محيط الدفاع الخارجي.'],'Upper Shield Panel':['لوح الحماية العلوي','لوح حماية متعدد الطبقات يشكّل محيط الدفاع الخارجي.'],'Cryptographic Hex Tile':['بلاطة التشفير السداسية','بلاطة سداسية في التاج يمثل نمطها التشفير متعدد الطبقات.'],'Secure Lock Bolt':['مسمار القفل الآمن','مسمار يثبّت محيط الحماية بالإطار.'],'Identity Ring Segment':['مقطع حلقة الهوية','مقطع دوّار في حلقة حوكمة الهوية.'],'Access Ring Segment':['مقطع حلقة الوصول','مقطع دوّار في حلقة حوكمة الهوية.'],'Access Lock Mechanism':['آلية قفل الوصول','قفل دقيق يطبّق قرار سياسة الوصول.'],'Authentication Key Pin':['مسمار مفتاح المصادقة','مسمار مفتاح يمثل عامل مصادقة تم التحقق منه.'],'Workflow Ring Segment':['مقطع حلقة سير العمل','مقطع من حلقة التنسيق يحمل سير عمل الخدمات.'],'Sequence Controller':['وحدة التحكم بالتسلسل','وحدة تنقل سير العمل إلى حالته التالية.'],'Service Pathway Node':['عقدة مسار الخدمة','عقدة يدخل منها طلب الخدمة إلى مسار التنسيق.'],'Monitoring Ring Segment':['مقطع حلقة المراقبة','مقطع من حلقة الرصد يراقب صحة الخدمات.'],'Service Health Indicator':['مؤشر صحة الخدمة','مؤشر يعكس صحة خدمة واحدة.'],'Event Correlation Sensor':['مستشعر ربط الأحداث','قضيب استشعار يجمع الأحداث لربطها وتحليلها.'],'Data Conduit':['قناة البيانات','قناة تنقل البيانات بين النواة والإطار المؤسسي.'],'Transmission Node':['عقدة الإرسال','نقطة طرفية تتبادل عندها التطبيقات المعلومات.'],'Integration Coupler':['وصلة التكامل','وصلة تربط مساري تكامل وفق عقد خاضع للحوكمة.'],'Assurance Base Sector':['قطاع قاعدة الضمان','قطاع من منصة الضمان التي ترتكز عليها جميع الأنظمة الفرعية.'],'Compliance Gauge':['مقياس الامتثال','مقياس يعرض فاعلية الضوابط لمجال واحد.'],'Risk Control Block':['كتلة ضبط المخاطر','واجهة ضبط تطبّق معالجة للمخاطر.'],'Governance Boundary Column':['عمود حدود الحوكمة','عمود شفاف يحدد نطاق المساءلة.']};
+const MATN={titanium:['Satin black titanium','تيتانيوم أسود ساتان'],gunmetal:['Brushed gunmetal','معدن رمادي مصقول'],aluminium:['Machined aluminium','ألمنيوم مشغول'],chrome:['Chrome accent','لمسات كروم'],teal:['Anodised teal steel','فولاذ مؤكسد فيروزي'],glass:['Smoked optical glass','زجاج بصري مدخّن'],smoke:['Smoked technical polymer','بوليمر تقني مدخّن'],light:['Aqua light channel','قناة ضوئية فيروزية']};
+const T={
+ en:{eyebrow:'ENGINEERING INTELLIGENT ENTERPRISES',h1:'Where Enterprise Complexity Becomes Engineered Intelligence.',lede:'FLEXSHIELD brings together enterprise architecture, ServiceNow, cybersecurity, identity security, AI and intelligent automation to build connected, resilient and future-ready enterprises.',claim:'ARCHITECT. INTEGRATE. AUTOMATE. TRANSFORM.',cta1:'Explore Our Capabilities',cta2:'Speak to Our Experts',inspect:'Inspect components',themeStudio:'Studio theme',themeDark:'Dark theme',caps:'Capabilities',progress:'Assembly progress',assembled:'Assembled',exploded:'Exploded',flat:'Flat lay',skip:'Skip intro',svc:'FLEXSHIELD service',illComps:'illustrative components',back:'Back to overview',explore:'Explore',inspTitle:'Component inspector',search:'Search',searchPh:'Search ID or name',filter:'Module',all:'All modules',pickHint:'Select a component in the list or click one in the scene. Drag to rotate, scroll or pinch to zoom.',isolate:'Isolate',resetCam:'Reset camera',full:'Return to full assembly',disc:'Illustrative visual architecture. Not manufacturing CAD and not a verified parts inventory.',res:n=>n+' components',mod:'Module',id:'ID',mat:'Material',geo:'Geometry',pos:'Positions',vis:'Visibility',shown:'Shown',hidden:'Hidden',loading:'Loading engine',noGL:'3D is not available on this device, so a pre-rendered view is shown.',play:'Play',pause:'Pause',modN:i=>'Module 0'+i,lang:'English'},
+ ar:{eyebrow:'نهندس مؤسسات ذكية',h1:'نُحوّل تعقيد المؤسسات إلى منظومات ذكية ومتكاملة',lede:'تجمع فليكس شيلد بين الهندسة المؤسسية وحلول ServiceNow والأمن السيبراني وإدارة الهوية والذكاء الاصطناعي والأتمتة الذكية لبناء مؤسسات مترابطة ومرنة وجاهزة للمستقبل.',claim:'نُخطّط. نُهندس. نُكامل. نُحوّل.',cta1:'استكشف قدراتنا',cta2:'تواصل مع خبرائنا',inspect:'فحص المكونات',themeStudio:'سمة الاستوديو',themeDark:'السمة الداكنة',caps:'القدرات',progress:'تقدّم التجميع',assembled:'مُجمّع',exploded:'مُفكّك',flat:'عرض مسطّح',skip:'تخطي المقدمة',svc:'خدمة فليكس شيلد',illComps:'مكوّنًا توضيحيًا',back:'العودة إلى النظرة العامة',explore:'استكشف',inspTitle:'فاحص المكونات',search:'بحث',searchPh:'ابحث بالمعرّف أو الاسم',filter:'الوحدة',all:'جميع الوحدات',pickHint:'اختر مكوّنًا من القائمة أو انقر عليه في المشهد. اسحب للتدوير، ومرّر أو اقرص للتكبير.',isolate:'عزل',resetCam:'إعادة ضبط الكاميرا',full:'العودة إلى التجميع الكامل',disc:'بنية بصرية توضيحية، وليست تصميمًا هندسيًا للتصنيع ولا قائمة قطع موثّقة.',res:n=>n+' مكوّن',mod:'الوحدة',id:'المعرّف',mat:'المادة',geo:'الشكل',pos:'المواضع',vis:'الظهور',shown:'ظاهر',hidden:'مخفي',loading:'جارٍ تحميل المحرك',noGL:'العرض ثلاثي الأبعاد غير متاح على هذا الجهاز، لذا تُعرض صورة مُعدّة مسبقًا.',play:'تشغيل',pause:'إيقاف مؤقت',modN:i=>'الوحدة 0'+i,lang:'English'}
+};
+let L='en', TH='dark';
+const t=k=>T[L][k];
+const mName=k=>MODS[k][L][0];
+const kName=p=>L==='ar'?(KIND_AR[p.kind]||[p.kind])[0]:p.kind;
+const kDesc=p=>L==='ar'?(KIND_AR[p.kind]||[,p.desc])[1]:p.desc;
+const url=path=>`https://flexshield.si/${L}${path}`;
+
+/* ---------------- dom refs ---------------- */
+const hero=$('#hero'), s1=$('#s1'), stage=$('#stage'), canvas=$('#gl'), copy=$('#copy');
+const prog=$('#prog'), panel=$('#panel'), insp=$('#insp'), tip=$('#tip'), labels=$('#labels');
+
+/* ---------------- state ---------------- */
+const S={p:0,goal:null,dir:1,playing:false,intro:{on:!RM,t:0,paused:false},sel:null,comp:null,inspect:false,iso:false,yaw:0,yawV:0,lastInt:-1e9,spin:0,src:'glb'};
+let M=null, parts=[], byId={};
+
+/* ---------------- 3D setup ---------------- */
+let gl=null;
+try{gl=canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){}
+const fail=msg=>{$('#load').classList.add('done');$('#fb').classList.remove('gone');canvas.style.display='none';$('#bar').style.display='none';$('#bInspect').style.display='none';const n=document.createElement('p');n.className='disc';n.style.cssText='position:absolute;bottom:16px;inset-inline:16px;text-align:center;color:var(--hm)';n.textContent=msg;stage.append(n)};
+if(!gl){fail(T.en.noGL)}else boot();
+
+async function fetchBytes(u,onp){const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),ch=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;onp(got,tot)}const b=new Uint8Array(got);let o=0;for(const c of ch){b.set(c,o);o+=c.length}return b}
+
+async function boot(){
+const t0=performance.now();
+const renderer=new THREE.WebGLRenderer({canvas,context:gl,antialias:true,alpha:true});
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+let PR=Math.min(devicePixelRatio,1.75);renderer.setPixelRatio(PR);
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.1,200);
+const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const root=new THREE.Group();scene.add(root);
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(5,9,6);scene.add(key);
+const rim=new THREE.PointLight(0x51E2D9,30,20,1.6);rim.position.set(-5,2,-4);scene.add(rim);
+const fill=new THREE.PointLight(0x0E607E,26,22,1.6);fill.position.set(4,-3,5);scene.add(fill);
+const hemi=new THREE.HemisphereLight(0xffffff,0x061E33,.25);scene.add(hemi);
+
+// floor glow + flat-lay table
+const gc=document.createElement('canvas');gc.width=gc.height=256;{const x=gc.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,256,256)}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(gc),transparent:true,depthWrite:false,color:0x0999A9,opacity:.5}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.5;scene.add(floor);
+const table=new THREE.Mesh(new THREE.PlaneGeometry(17.2,10),new THREE.MeshStandardMaterial({color:0x0a2236,roughness:.9,metalness:0,transparent:true,opacity:0}));table.rotation.x=-Math.PI/2;table.position.y=-.35;scene.add(table);
+const zoneMat=new THREE.LineBasicMaterial({color:0x51E2D9,transparent:true,opacity:0});
+const zones=new THREE.Group();scene.add(zones);
+
+// manifest + glb
+const isMobile=innerWidth<760||(navigator.deviceMemory&&navigator.deviceMemory<4);
+const glbUrl=isMobile?'engine-mobile.gltf.json':'engine.gltf.json';
+let mb=0,gb=0,gt=0;const upd=()=>{const tot=gt||(isMobile?1949000:3823000);$('#loadBar').style.width=Math.min(100,(mb+gb)/(tot+251614)*100)+'%';$('#loadTxt').textContent=`${t('loading')} · ${((mb+gb)/1048576).toFixed(1)} MB`};
+let glbBytes;
+try{
+ const [mj,gbuf]=await Promise.all([fetchBytes('components.json',(g)=>{mb=g;upd()}),fetchBytes(glbUrl,(g,tot)=>{gb=g;gt=tot;upd()})]);
+ M=JSON.parse(new TextDecoder().decode(mj));glbBytes=gbuf;
+}catch(e){fail(T[L].noGL);console.error(e);return}
+const tLoad=performance.now()-t0;
+let glbGeo={};
+try{const g=await new GLTFLoader().parseAsync(glbBytes.buffer,'');g.scene.traverse(o=>{if(o.isMesh)glbGeo[o.name]=o.geometry})}catch(e){console.warn('GLB parse failed, using code-generated geometry',e);S.src='code'}
+
+/* ---- materials (per module, per finish) ---- */
+const DEF={titanium:{c:0x1a1f26,m:.9,r:.36},gunmetal:{c:0x2c333c,m:.85,r:.3},aluminium:{c:0xa8b1ba,m:1,r:.3},chrome:{c:0xdfe4e8,m:1,r:.1},teal:{c:0x0999A9,m:.55,r:.3},glass:{c:0x51E2D9,m:0,r:.05,o:.18},smoke:{c:0x0b2a3e,m:.4,r:.16,o:.62},light:{c:0x51E2D9,m:0,r:.4,e:0x51E2D9,ei:1.7}};
+const THEMES={dark:{bg:0x061E33,env:.55,key:1.5,rim:30,fill:26,hemi:.22,floor:0x0999A9,fo:.45,table:0x0a2236,line:0x51E2D9,over:{}},
+ studio:{bg:0xEFEDE8,env:1.05,key:2.2,rim:10,fill:6,hemi:.8,floor:0x3a3020,fo:.28,table:0xE9E5DD,line:0x0E607E,over:{chrome:{c:0xD8C38F,r:.2},titanium:{c:0x2a2f36},smoke:{c:0x7c8f9c,o:.4},glass:{c:0x9fd8e0,o:.22},light:{ei:.9}}}};
+const mats={}, allMats=[];
+for(const mk of MORDER){mats[mk]={};for(const [n,d] of Object.entries(DEF)){const m=new THREE.MeshPhysicalMaterial({color:d.c,metalness:d.m,roughness:d.r,transparent:!!d.o,opacity:d.o??1,depthWrite:!d.o,emissive:d.e??0,emissiveIntensity:d.ei??0,clearcoat:n==='titanium'||n==='teal'?.5:0,clearcoatRoughness:.3});m.userData={mk,n,base:{}};mats[mk][n]=m;allMats.push(m)}}
+const dimC=new THREE.Color();
+function applyTheme(){const th=THEMES[TH];for(const m of allMats){const d={...DEF[m.userData.n],...(th.over[m.userData.n]||{})};m.userData.base={c:new THREE.Color(d.c),o:d.o??1,ei:d.ei??0};m.color.copy(m.userData.base.c);m.opacity=m.userData.base.o}
+ scene.environmentIntensity=th.env;key.intensity=th.key;rim.intensity=th.rim;fill.intensity=th.fill;hemi.intensity=th.hemi;floor.material.color.set(th.floor);floor.userData.o=th.fo;table.material.color.set(th.table);zoneMat.color.set(th.line);dimC.set(th.bg);hero.dataset.t=TH}
+applyTheme();
+
+/* ---- code-generated geometry (same manifest) ---- */
+const gcache={};
+function codeGeo(g){const k=JSON.stringify(g);if(gcache[k])return gcache[k];let geo;
+ if(g.t==='arc'||g.t==='ring'){const full=g.t==='ring',s=full?Math.PI*2:g.s,ro=g.r+g.w/2,ri=g.r-g.w/2,off=full?0:g.r,sh=new THREE.Shape();
+  if(full){sh.absarc(0,0,ro,0,Math.PI*2,false);const h=new THREE.Path();h.absarc(0,0,ri,0,Math.PI*2,true);sh.holes.push(h)}else{sh.absarc(-off,0,ro,-s/2,s/2,false);sh.absarc(-off,0,ri,s/2,-s/2,true)}
+  geo=new THREE.ExtrudeGeometry(sh,{depth:g.h,bevelEnabled:false,curveSegments:full?96:Math.max(6,Math.ceil(s/(2*Math.PI)*96))});geo.rotateX(Math.PI/2);geo.translate(0,g.h/2,0)}
+ else if(g.t==='cyl')geo=new THREE.CylinderGeometry(g.r,g.r,g.h,g.n||24);
+ else if(g.t==='hex')geo=new THREE.CylinderGeometry(g.r,g.r,g.h,6);
+ else if(g.t==='box')geo=new THREE.BoxGeometry(g.x,g.y,g.z);
+ else if(g.t==='sph')geo=new THREE.SphereGeometry(g.r,48,24);
+ else geo=new THREE.IcosahedronGeometry(g.r,1);
+ return gcache[k]=geo}
+
+/* ---- parts ---- */
+const V=(a)=>new THREE.Vector3(...a), Q=(a)=>new THREE.Quaternion(...a);
+const counts={};
+M.components.forEach(d=>{const i=counts[d.module]=(counts[d.module]||0)+1;
+ const mesh=new THREE.Mesh(S.src==='glb'&&glbGeo[d.id]?glbGeo[d.id]:codeGeo(d.geo),d.lit?mats[d.module].light.clone():mats[d.module][d.mat]);
+ if(d.lit){mesh.material.userData={...mats[d.module].light.userData};allMats.push(mesh.material)}
+ mesh.name=d.id;root.add(mesh);
+ const mo=MORDER.indexOf(d.module),n=M.modules.find(m=>m.key===d.module).count;
+ const ang=Math.atan2(d.pos[2],d.pos[0]),rad=Math.hypot(d.pos[0],d.pos[2]);
+ const p={d,mesh,mk:d.module,A:V(d.pos),Aq:Q(d.rot),E:V(d.exp),F:V(d.flat),Fq:Q(d.flatRot),Fs:d.flatScale,
+  I:V(d.exp).multiplyScalar(1.55).add(new THREE.Vector3(0,(mo-3.5)*.25,0)),
+  stag:(['ai','di','sn','itom','iam','ea','cs','grc'].indexOf(d.module)/8)*.7+(i/n)*.3,
+  t0:d.module==='ai'?.4+(i/n)*2.4:3+['di','sn','itom','iam','ea','cs','grc'].indexOf(d.module)*.42+(i/n)*.9,
+  ang,rad,vis:true};
+ parts.push(p);byId[d.id]=p});
+applyTheme();
+const meshes=parts.map(p=>p.mesh);
+
+// flat-lay zone outlines
+for(const z of M.flatZones){const x0=z.x-1.9,x1=z.x+1.9,z0=z.z-.05,z1=z.z+4.2;const g=new THREE.BufferGeometry().setFromPoints([[x0,z0],[x1,z0],[x1,z0],[x1,z1],[x1,z1],[x0,z1],[x0,z1],[x0,z0]].map(([a,b])=>new THREE.Vector3(a,-.33,b)));zones.add(new THREE.LineSegments(g,zoneMat))}
+labels.innerHTML=M.flatZones.map(z=>`<span class="zl" data-m="${esc(z.module)}"></span>`).join('');
+const zl=$$('#labels .zl');
+
+/* ---- controls ---- */
+const controls=new OrbitControls(cam,canvas);controls.enabled=false;controls.enablePan=false;controls.enableDamping=true;controls.minDistance=1.2;controls.maxDistance=40;
+
+/* ---- sizing ---- */
+let W=1,H=1,side=0;
+function resize(){const r=stage.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();side=innerWidth>860?1:0}
+new ResizeObserver(resize).observe(stage);resize();
+
+/* ---- camera poses ---- */
+const C0={p:new THREE.Vector3(7.5,3.7,9),t:new THREE.Vector3(0,-.2,0),f:32},C1={p:new THREE.Vector3(10.8,5.6,13.8),t:new THREE.Vector3(0,-.3,0),f:32},CI={p:new THREE.Vector3(15,9,19),t:new THREE.Vector3(0,0,0),f:32};
+const camP=new THREE.Vector3(),camT=new THREE.Vector3(),tmpV=new THREE.Vector3(),tmpV2=new THREE.Vector3(),tmpQ=new THREE.Quaternion(),qY=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0);
+const focusT=new THREE.Vector3(),frz={p:new THREE.Vector3(),t:new THREE.Vector3(),w:0},cw={f:0};
+function autoPose(K1,K2,outP,outT){
+ const sideK=side*(1-K2)*(S.inspect?0:1), effA=(W*(1-.4*sideK))/H, zf=Math.max(1,Math.pow(1.25/effA,.85));
+ tmpV.copy(C0.p).sub(C0.t).multiplyScalar(zf).add(C0.t);tmpV2.copy(C1.p).sub(C1.t).multiplyScalar(zf).add(C1.t);
+ outP.lerpVectors(tmpV,tmpV2,K1);outT.lerpVectors(C0.t,C1.t,K1);let f=32;
+ if(K2>0){const ff=18,th=Math.tan(ff*Math.PI/360),d=Math.max(11.8/(2*th),18.4/(2*th*(W/H)));tmpV.set(0,d,d*.01);outP.lerp(tmpV,K2);outT.lerp(tmpV2.set(0,0,0),K2);f=lerp(32,ff,K2)}
+ return {f,shift:sideK*.2*(L==='ar'?1:-1),up:side*(S.inspect?0:.07)}}
+
+/* ---- UI build ---- */
+$('#mods').innerHTML=MORDER.map(k=>`<button data-m="${k}" style="--c:${MODS[k].c}" aria-pressed="false"><i></i><span></span></button>`).join('');
+$('#mbars').innerHTML=M.modules.map(m=>`<div class="bar" style="--c:${MODS[m.key].c}"><span>${esc(m.name)}</span><span><i style="width:${m.count/92*100}%"></i></span><span>${m.count}</span></div>`).join('')+`<div class="bar"><span><b>Total</b></span><span></span><span>${M.total}</span></div>`;
+$('#dots').innerHTML=$$('.slide').map((s,i)=>`<button aria-label="Slide ${i+1}"${i?'':' aria-current="true"'}><i></i></button>`).join('');
+
+function lang(l){L=l;const ar=l==='ar';document.documentElement.lang=l;hero.dir=ar?'rtl':'ltr';
+ $$('[data-i]').forEach(e=>{const v=T[l][e.dataset.i];if(typeof v==='string')e.textContent=v});
+ $$('[data-ph]').forEach(e=>e.placeholder=T[l][e.dataset.ph]);
+ $('#bTheme').textContent=TH==='dark'?t('themeStudio'):t('themeDark');
+ $('#bLang').textContent=ar?'English':'العربية';$('#bLang').lang=ar?'en':'ar';
+ $('#cta1').href=url('/consulting');$('#cta2').href=url('/contact');
+ $$('#mods button').forEach(b=>b.querySelector('span').textContent=mName(b.dataset.m));
+ zl.forEach(e=>e.textContent=mName(e.dataset.m));
+ $('#mf').innerHTML=`<option value="">${esc(t('all'))}</option>`+MORDER.map(k=>`<option value="${k}">${esc(mName(k))}</option>`).join('');
+ $('#mf').value=filt.m;
+ if(S.sel)openPanel(S.sel);renderList();if(S.comp)showComp(S.comp);setPlayIcon()}
+
+/* ---- module selection ---- */
+const dim={};MORDER.forEach(k=>dim[k]={v:0,g:0});
+function selectModule(k){S.sel=k;S.comp=null;cw.target=k?1:0;MORDER.forEach(m=>dim[m].g=k&&m!==k?1:0);$$('#mods button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));if(k)openPanel(k);else panel.hidden=true;touch()}
+function openPanel(k){const md=MODS[k],i=MORDER.indexOf(k)+1;$('#pNum').textContent=t('modN')(i);$('#pTitle').textContent=md[L][0];$('#pDesc').textContent=md[L][1];$('#pSvc').textContent=md[L][2];$('#pCnt').textContent=counts[k];panel.style.setProperty('--c',md.c);$('#pGo').textContent=`${t('explore')}: ${md[L][2]}`;$('#pGo').href=url(md.path);panel.hidden=S.inspect}
+$('#mods').onclick=e=>{const b=e.target.closest('button');if(b)selectModule(S.sel===b.dataset.m?null:b.dataset.m)};
+$('#pClose').onclick=$('#pBack').onclick=()=>selectModule(null);
+
+/* ---- inspector ---- */
+const filt={q:'',m:''};
+function matches(){const q=filt.q.trim().toLowerCase();return parts.filter(p=>(!filt.m||p.mk===filt.m)&&(!q||p.d.id.toLowerCase().includes(q)||p.d.kind.toLowerCase().includes(q)||kName(p.d).includes(filt.q.trim())))}
+function renderList(){const r=matches();$('#nres').textContent=t('res')(r.length);$('#list').innerHTML=r.map(p=>`<button data-id="${esc(p.d.id)}"${S.comp===p.d.id?' class="cur"':''}><span>${esc(kName(p.d))}</span><b>${esc(p.d.id)}</b></button>`).join('');applyIso()}
+$('#q').oninput=e=>{filt.q=e.target.value;renderList()};
+$('#mf').onchange=e=>{filt.m=e.target.value;dimForFilter();renderList()};
+$('#list').onclick=e=>{const b=e.target.closest('button');if(b)pickComp(b.dataset.id,true)};
+function dimForFilter(){MORDER.forEach(m=>dim[m].g=filt.m&&m!==filt.m?1:0)}
+let hiMat=null,hiPrev=null;
+function pickComp(id,focus){const p=byId[id];if(!p)return;if(hiPrev){hiPrev.mesh.material=hiPrev.m}
+ hiPrev={mesh:p.mesh,m:p.mesh.material};hiMat=p.mesh.material.clone();hiMat.emissive=new THREE.Color(0x51E2D9);hiMat.emissiveIntensity=.9;hiMat.opacity=1;hiMat.transparent=false;hiMat.depthWrite=true;p.mesh.material=hiMat;
+ S.comp=id;showComp(id);$$('#list button').forEach(b=>b.classList.toggle('cur',b.dataset.id===id));applyIso();if(focus)flyTo(p.mesh,1.8);touch()}
+function clearComp(){if(hiPrev){hiPrev.mesh.material=hiPrev.m;hiPrev=null}S.comp=null;$('#det').innerHTML=`<p class="disc">${esc(t('pickHint'))}</p>`;$$('#list button.cur').forEach(b=>b.classList.remove('cur'));applyIso()}
+const f3=v=>v.map(x=>(+x).toFixed(2)).join(', ');
+function showComp(id){const p=byId[id],d=p.d,g=d.geo,gd=Object.entries(g).filter(([k])=>k!=='t').map(([k,v])=>`${k} ${typeof v==='number'?+v.toFixed(3):v}`).join(' · ');
+ $('#det').innerHTML=`<p style="margin:0;font-weight:700;font-size:16px">${esc(kName(d))}</p><p class="disc" style="font-size:14px">${esc(kDesc(d))}</p><dl><dt>${t('id')}</dt><dd>${esc(d.id)}</dd><dt>${t('mod')}</dt><dd>${esc(mName(d.module))}</dd><dt>${t('mat')}</dt><dd>${esc(MATN[d.mat][L==='ar'?1:0])}</dd><dt>${t('geo')}</dt><dd>${esc(g.t)} · ${esc(gd)}</dd><dt>${t('pos')}</dt><dd>A ${f3(d.pos)}<br>E ${f3(d.exp)}<br>F ${f3(d.flat)}</dd><dt>${t('vis')}</dt><dd>${p.mesh.visible?t('shown'):t('hidden')}</dd></dl>`}
+function applyIso(){const keep=S.iso?(S.comp?new Set([S.comp]):new Set(matches().map(p=>p.d.id))):null;parts.forEach(p=>p.vis=!keep||keep.has(p.d.id));$('#bIso').setAttribute('aria-pressed',S.iso)}
+$('#bIso').onclick=()=>{S.iso=!S.iso;applyIso();if(S.comp)showComp(S.comp)};
+$('#bCam').onclick=()=>{controls.target.copy(camT);fly.t0=null;flyTo(null)};
+$('#bFull').onclick=()=>{S.iso=false;filt.m='';filt.q='';$('#q').value='';$('#mf').value='';dimForFilter();clearComp();renderList();flyTo(null)};
+const fly={a:null};
+function flyTo(mesh,dist){const tg=new THREE.Vector3(),cp=new THREE.Vector3();if(mesh){mesh.getWorldPosition(tg);cp.copy(cam.position).sub(controls.target).setLength(dist).add(tg)}else{const r=autoPose(0,0,cp,tg)}fly.a={p0:cam.position.clone(),t0:controls.target.clone(),p1:cp,t1:tg,k:0}}
+function setInspect(on){S.inspect=on;insp.hidden=!on;$('#bInspect').setAttribute('aria-pressed',on);
+ if(on){if(S.intro.on)endIntro();panel.hidden=true;controls.target.copy(camT);controls.enabled=true;renderList();lang(L)}
+ else{controls.enabled=false;frz.p.copy(cam.position);frz.t.copy(controls.target);frz.w=1;S.iso=false;clearComp();filt.m='';dimForFilter();if(S.sel)selectModule(S.sel)}
+ touch()}
+$('#bInspect').onclick=()=>setInspect(!S.inspect);$('#iClose').onclick=()=>setInspect(false);
+
+/* ---- playback ---- */
+function setPlayIcon(){const playing=S.intro.on?!S.intro.paused:S.playing;$('#pPlay').setAttribute('d',playing?'M7 5h4v14H7zm6 0h4v14h-4z':'M8 5v14l11-7z');$('#bPlay').setAttribute('aria-label',playing?t('pause'):t('play'))}
+function endIntro(){S.intro.on=false;$('#bSkip').hidden=true;setPlayIcon()}
+$('#bSkip').onclick=()=>{endIntro();touch()};
+$('#bPlay').onclick=()=>{if(S.intro.on){S.intro.paused=!S.intro.paused}else{if(!S.playing&&((S.dir>0&&S.p>=1)||(S.dir<0&&S.p<=0)))S.p=S.dir>0?0:1;S.playing=!S.playing;S.goal=null}setPlayIcon();touch()};
+$('#bRev').onclick=()=>{if(S.intro.on)endIntro();S.dir*=-1;S.playing=true;S.goal=null;$('#bRev').setAttribute('aria-pressed',S.dir<0);setPlayIcon();touch()};
+$('#bReset').onclick=()=>{if(S.intro.on)endIntro();S.p=0;S.playing=false;S.goal=null;S.dir=1;$('#bRev').setAttribute('aria-pressed',false);setPlayIcon();touch()};
+$('#bReplay').onclick=()=>{S.p=0;S.playing=false;S.goal=null;S.intro={on:!RM,t:0,paused:false};$('#bSkip').hidden=RM;selectModule(null);setPlayIcon()};
+prog.oninput=()=>{if(S.intro.on)endIntro();S.p=prog.value/1000;S.playing=false;S.goal=null;setPlayIcon();touch()};
+$$('.marks button').forEach(b=>b.onclick=()=>{if(S.intro.on)endIntro();S.goal=+b.dataset.go;S.playing=false;if(RM){S.p=S.goal;S.goal=null}setPlayIcon();touch()});
+$('#bTheme').onclick=()=>{TH=TH==='dark'?'studio':'dark';applyTheme();$('#bTheme').textContent=TH==='dark'?t('themeStudio'):t('themeDark')};
+$('#bLang').onclick=()=>lang(L==='en'?'ar':'en');
+$('#srcGlb').onclick=()=>setSrc('glb');$('#srcCode').onclick=()=>setSrc('code');
+function setSrc(s){if(s==='glb'&&!Object.keys(glbGeo).length)return;S.src=s;parts.forEach(p=>p.mesh.geometry=s==='glb'?glbGeo[p.d.id]:codeGeo(p.d.geo));$('#srcGlb').setAttribute('aria-pressed',s==='glb');$('#srcCode').setAttribute('aria-pressed',s==='code')}
+setSrc(S.src);
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(S.inspect)setInspect(false);else if(S.sel)selectModule(null)}});
+function touch(){S.lastInt=performance.now()}
+
+/* ---- pointer: drag to turn, click to pick ---- */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
+function hit(e){const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(meshes.filter(m=>m.visible),false)[0];return h&&byId[h.object.name]}
+canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,yaw:S.yaw,moved:false,t:performance.now()};touch()});
+addEventListener('pointermove',e=>{if(down){const dx=e.clientX-down.x;if(Math.abs(dx)>5)down.moved=true;if(!S.inspect&&down.moved){const ny=down.yaw+dx*.006;S.yawV=(ny-S.yaw)*60;S.yaw=ny}touch();return}
+ if(e.target!==canvas||e.pointerType!=='mouse'){tip.style.opacity=0;return}
+ if((hoverN=(hoverN+1)%2))return;const p=hit(e);canvas.classList.toggle('pick',!!p);
+ if(p){tip.textContent=S.inspect?`${p.d.id} · ${kName(p.d)}`:mName(p.mk);const r=stage.getBoundingClientRect();tip.style.cssText=`opacity:1;left:${e.clientX-r.left+14}px;top:${e.clientY-r.top+14}px`}else tip.style.opacity=0});
+let hoverN=0;
+addEventListener('pointerup',e=>{if(down&&!down.moved&&e.target===canvas){const p=hit(e);if(S.inspect){p?pickComp(p.d.id,false):clearComp()}else{p?selectModule(p.mk):S.sel&&selectModule(null)}}down=null});
+
+/* ---- slider coordination ---- */
+const slides=$$('.slide');let cur=0,auto=true,shownAt=performance.now();
+function go(i){slides[cur].classList.remove('on');cur=(i+slides.length)%slides.length;slides[cur].classList.add('on');$$('#dots button').forEach((b,j)=>b.toggleAttribute('aria-current',j===cur));shownAt=performance.now();if(cur===0)resize()}
+$('#sPrev').onclick=()=>go(cur-1);$('#sNext').onclick=()=>go(cur+1);$('#dots').onclick=e=>{const b=e.target.closest('button');if(b)go($$('#dots button').indexOf(b))};
+$('#sAuto').onclick=()=>{auto=!auto;$('#sAuto').setAttribute('aria-pressed',!auto);$('#sAuto').setAttribute('aria-label',auto?'Pause slideshow':'Play slideshow');$('#pAuto').setAttribute('d',auto?'M7 5h4v14H7zm6 0h4v14h-4z':'M8 5v14l11-7z')};
+setInterval(()=>{if(!auto||document.hidden)return;const now=performance.now();
+ const busy=cur===0&&(S.intro.on||S.inspect||S.sel||S.playing||S.goal!==null||now-S.lastInt<10000||hero.matches(':focus-within'));
+ if(!busy&&now-Math.max(shownAt,S.lastInt)>(cur===0?12000:7000))go(cur+1)},1000);
+let inView=true;new IntersectionObserver(es=>inView=es[0].isIntersecting).observe(stage);
+
+/* ---- perf readout ---- */
+const perf={first:0,fps:0,frames:0,acc:0,low:0};
+function perfUI(){const i=renderer.info.render;$('#perf').innerHTML=[[`${(tLoad/1000).toFixed(2)} s`,'Load (manifest + GLB)'],[`${((mb+gb)/1048576).toFixed(2)} MB`,`Downloaded (${glbUrl})`],[`${perf.first.toFixed(0)} ms`,'Time to first frame'],[perf.fps?perf.fps.toFixed(0):'–','Frames per second'],[i.calls,'Draw calls'],[(i.triangles/1000).toFixed(0)+'k','Triangles'],[PR.toFixed(2),'Pixel ratio (adaptive)'],[S.src==='glb'?'Blender GLB':'Code','Geometry source']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}
+
+/* ---- main loop ---- */
+let last=performance.now();const pos=new THREE.Vector3(),q=new THREE.Quaternion();
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(cur!==0||!inView||document.hidden)return;
+ // timeline
+ const I=S.intro;if(I.on&&!I.paused){I.t+=dt;if(I.t>=12)endIntro()}
+ if(!I.on){if(S.goal!==null){const d=S.goal-S.p,st=dt*.45;S.p=Math.abs(d)<=st?S.goal:S.p+Math.sign(d)*st;if(S.p===S.goal)S.goal=null}
+  else if(S.playing){S.p=clamp(S.p+S.dir*dt*.09);if(S.p<=0||S.p>=1){S.playing=false;setPlayIcon()}}}
+ prog.value=Math.round(S.p*1000);prog.setAttribute('aria-valuetext',`${Math.round(S.p*100)}%`);
+ const s1=clamp(S.p*2),s2=clamp(S.p*2-1),K1=ease(s1),K2=ease(s2);
+ $$('.marks button').forEach(b=>b.classList.toggle('cur',Math.abs(+b.dataset.go-S.p)<.02));
+ copy.classList.toggle('away',(K2>.25||S.inspect)&&side===1);
+ // idle motion
+ const idle=!RM&&!S.inspect;if(idle)S.spin+=dt;
+ if(!down){S.yaw+=S.yawV*dt;S.yawV*=Math.pow(.04,dt);if(idle&&now-S.lastInt>6000&&!I.on)S.yaw+=dt*.05*(1-K1)}
+ S.yaw=Math.atan2(Math.sin(S.yaw),Math.cos(S.yaw));root.rotation.y=S.yaw*(1-K2);
+ // modules dim
+ for(const k of MORDER){const d=dim[k];d.v+=(d.g-d.v)*Math.min(1,dt*6)}
+ const it=I.on?I.t:99, glowIntro=clamp((it-6)/3), coreIntro=clamp(it/2.5);
+ for(const m of allMats){const dv=dim[m.userData.mk].v,b=m.userData.base;if(!b.c)continue;m.color.copy(b.c).lerp(dimC,dv*.8);m.envMapIntensity=1-dv*.85;if(b.o<1)m.opacity=b.o*(1-dv*.7)}
+ // parts
+ for(const p of parts){const dl=p.stag*.35,k1=ease(clamp((s1-dl)/(1-.35))),k2=ease(clamp((s2-dl)/(1-.35)));
+  pos.lerpVectors(p.A,p.E,k1).lerp(p.F,k2);q.copy(p.Aq).slerp(p.Fq,k2);
+  const sp=p.d.spin;if(sp&&idle){const a=S.spin*sp.speed*(1-k1)*(1-k2);qY.setFromAxisAngle(Y,a);if(sp.axis==='world'){pos.applyAxisAngle(Y,a);q.premultiply(qY)}else q.multiply(qY)}
+  let sc=lerp(1,p.Fs,k2),vis=p.vis;
+  if(I.on){const ik=ease(clamp((it-p.t0)/1.5));if(ik<=0)vis=false;pos.lerpVectors(p.I,pos,ik);sc*=.35+.65*ik}
+  p.mesh.position.copy(pos);p.mesh.quaternion.copy(q);p.mesh.scale.setScalar(sc);p.mesh.visible=vis;
+  if(p.d.lit&&p.mesh.material!==hiMat){const base=p.mesh.material.userData.base.ei,wave=RM?1:.6+.4*Math.sin(S.spin*1.7-p.ang*2-p.rad*1.3);
+   const ramp=p.mk==='ai'&&p.d.geo.t==='sph'?coreIntro:Math.max(.12,glowIntro*clamp((it*1.1-6-p.rad*.6)));p.mesh.material.emissiveIntensity=base*wave*(I.on?ramp:1)*(1-dim[p.mk].v*.85)}}
+ floor.material.opacity=(floor.userData.o||.4)*(1-K2)*(1-K1*.5);table.material.opacity=K2*.92;zoneMat.opacity=K2*.5;
+ // camera
+ const ap=autoPose(K1,K2,camP,camT);
+ if(I.on){const ck=ease(clamp(it/11.5));camP.lerpVectors(CI.p,camP,ck);camT.lerpVectors(CI.t,camT,ck)}
+ // module focus
+ cw.f+=((cw.target||0)-cw.f)*Math.min(1,dt*3);
+ if(cw.f>.001&&S.sel){focusT.set(0,0,0);let n=0,fr=0;for(const p of parts)if(p.mk===S.sel){focusT.add(p.mesh.position);n++}focusT.divideScalar(n);for(const p of parts)if(p.mk===S.sel)fr=Math.max(fr,p.mesh.position.distanceTo(focusT));focusT.applyAxisAngle(Y,root.rotation.y);
+  const vd=tmpV.copy(camP).sub(camT),len=vd.length();vd.normalize();const rd=tmpV2.set(focusT.x,0,focusT.z);if(rd.lengthSq()>.25&&K2<.5)vd.add(rd.normalize().multiplyScalar(.6*(1-K2))).add(Y.clone().multiplyScalar(.15)).normalize();
+  const fp=vd.multiplyScalar(clamp(fr*3.4,len*.4,len*1.05)).add(focusT);camP.lerp(fp,cw.f);camT.lerp(focusT,cw.f)}
+ if(S.inspect){if(fly.a){const a=fly.a;a.k=Math.min(1,a.k+dt/.8);const e=ease(a.k);cam.position.lerpVectors(a.p0,a.p1,e);controls.target.lerpVectors(a.t0,a.t1,e);if(a.k>=1)fly.a=null}controls.update();cam.fov=lerp(cam.fov,ap.f,.1)}
+ else{if(frz.w>0){frz.w=Math.max(0,frz.w-dt*1.4);const e=ease(frz.w);camP.lerp(frz.p,e);camT.lerp(frz.t,e)}cam.position.copy(camP);cam.lookAt(camT);cam.fov=ap.f}
+ cam.clearViewOffset();if(ap.shift||ap.up){cam.setViewOffset(W,H,ap.shift*W,ap.up*H,W,H)}cam.updateProjectionMatrix();
+ // zone labels
+ if(K2>.6){const r=stage.getBoundingClientRect();M.flatZones.forEach((z,i)=>{tmpV.set(z.x-1.85,0,z.z-.18).project(cam);zl[i].style.cssText=`opacity:${(K2-.6)/.4};left:${(tmpV.x+1)/2*W}px;top:${(1-tmpV.y)/2*H}px`})}else zl.forEach(e=>e.style.opacity=0);
+ renderer.render(scene,cam);
+ if(!perf.first){perf.first=performance.now()-t0;$('#load').classList.add('done');$('#fb').classList.add('gone');perfUI()}
+ perf.frames++;perf.acc+=dt;if(perf.acc>=1){perf.fps=perf.frames/perf.acc;perf.frames=0;perf.acc=0;if(perf.fps<34&&PR>1){if(++perf.low>=3){PR=Math.max(1,PR-.25);renderer.setPixelRatio(PR);resize();perf.low=0}}else perf.low=0;perfUI()}
+}
+$('#bSkip').hidden=RM;lang('en');requestAnimationFrame(frame);
+}
+}
+</script>
+<style>
+#tip{position:absolute;opacity:0;pointer-events:none;background:var(--hp);border:1px solid var(--hl);color:var(--hi);font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;backdrop-filter:blur(8px);transition:opacity .15s;white-space:nowrap;z-index:2}
+#labels{position:absolute;inset:0;pointer-events:none}
+.zl{position:absolute;opacity:0;font-size:12.5px;font-weight:700;color:var(--hi);white-space:nowrap;translate:0 -100%}
+[dir=rtl] .zl{translate:0 -100%}
+</style>
+</body>
+</html>
