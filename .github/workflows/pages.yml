@@ -32,8 +32,6 @@ jobs:
           test -f option-b/engine.glb || { echo "Missing Option B GLB"; exit 1; }
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Upload static preview
         uses: actions/upload-pages-artifact@v3
         with:
